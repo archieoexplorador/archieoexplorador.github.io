@@ -19,11 +19,11 @@
    PICTURE: a arte do Archie saltando do livro, grande, como primeira parada.
    COLOUR and TYPE: céu azul da arte, azul macacão #0E4F73, laranja #F97316, verde #2E7D32; Baloo 2 + Nunito.
    LAYOUT: coluna única de celular (até 480px), logo, trilha com paradas, rodapé. */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
   --sky:light-dark(#BFE3F5,#10222E);--sky2:light-dark(#E6F4FB,#183447);
   --card:light-dark(#FFFFFF,#1B3A4E);--ink:light-dark(#0E4F73,#EAF5FB);--soft:light-dark(#3E6378,#B9D3E1);
   --orange:#F97316;--orangeTxt:light-dark(#B4501A,#FDA866);--green:#2E7D32;--trail:light-dark(#0E4F73,#8FC3DE);--cloud:light-dark(#fff,#24465C)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:linear-gradient(180deg,var(--sky) 0%,var(--sky2) 100%) fixed;color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
@@ -35,8 +35,6 @@ body{background:linear-gradient(180deg,var(--sky) 0%,var(--sky2) 100%) fixed;col
 main{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:28px 18px 40px}
 header{text-align:center}
 .logo{width:min(300px,78%);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 3px 0 rgba(14,79,115,.12))}
-:root[data-theme=dark] .logo{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 10px rgba(255,255,255,.35))}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .logo{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 10px rgba(255,255,255,.35))}}
 .hi{font:800 22px/1.15 "Baloo 2",sans-serif;margin:14px 0 4px;text-wrap:balance}
 .sub{margin:0;color:var(--soft);font-weight:700}
 .trail{list-style:none;margin:28px 0 0;padding:0;position:relative}
@@ -71,13 +69,31 @@ h2{font:800 22px/1.1 "Baloo 2",sans-serif;margin:0 0 4px;text-wrap:balance}
 footer{text-align:center;margin-top:30px;color:var(--soft);font-size:14px}
 footer img{width:30px;display:block;margin:0 auto 6px}
 @media (prefers-reduced-motion:reduce){a.card{transition:none}}
+
+/* tema marinho */
+:root{--sky:#0F3365;--sky2:#0B2A55;--cloud:#1A4478}
+body{background:#0F3365}
+.hi{color:#fff}.sub{color:#9BE3FF}
+.trail::before{border-color:#9BE3FF}
+.card{--ink:#0E4F73;--soft:#3E6378;color:#0E4F73;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.soon{border-color:rgba(155,227,255,.4);color:#fff}.soon small{color:#9BE3FF}
+footer{color:#9BE3FF}
+.count div{background:#E6F4FB}
+.logo{filter:none}
+.btn{background:#FF7A1A;box-shadow:0 4px 0 #B4501A}
+
+@keyframes drift{from{transform:translateX(-25vw)}to{transform:translateX(125vw)}}
+.c1{left:0;animation:drift 70s linear infinite;animation-delay:-20s}
+.c2{right:auto;left:0;animation:drift 95s linear infinite;animation-delay:-60s}
+.c3{left:0;animation:drift 80s linear infinite;animation-delay:-5s}
+@media (prefers-reduced-motion:reduce){.cloud{animation:none}}
 </style>
 </head>
 <body>
 <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
 <main>
   <header>
-    <img class="logo" src="img/logo.png" alt="Archie, o Explorador" width="502" height="257">
+    <img class="logo" src="img/logo-marinho.png" alt="Archie, o Explorador" width="502" height="257">
     <p class="hi">Oi! Eu sou o Archie e exploro muitos mundos.</p>
     <p class="sub">Aventuras para crianças de 5 a 8 anos</p>
   </header>
@@ -134,8 +150,8 @@ footer img{width:30px;display:block;margin:0 auto 6px}
 {
   // ===== Links: troque aqui quando tiver os endereços =====
   const LINKS = {
-    ebook: "",   // checkout da Cakto (Missão 1)
-    gibi:  ""    // link do gibi grátis (Google Drive)
+    ebook: "https://pay.cakto.com.br/3e5vrpm_1428612",   // checkout da Cakto (Missão 1)
+    gibi:  "https://drive.google.com/file/d/1gR_82bfWTJumnGqhOFF_zPq23cz1_mBG/view?usp=sharing"    // link do gibi grátis (Google Drive)
   };
   // Abertura das vendas: 12/12/2026 às 12:12, horário de Brasília
   const ABRE = new Date("2026-12-12T12:12:00-03:00");
