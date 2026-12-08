@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archie, o Explorador</title>
+<meta name="claude:search" content="Página de links do Archie, o Explorador, no estilo de um cartão de links para a bio do Instagram. Mostra a Missão 1 Explorador das Casas, o gibi grátis e o Instagram como paradas de uma trilha pontilhada num céu azul com nuvens. Parecida com um Linktree autoral para uma marca infantil.">
+<meta name="description" content="Aventuras para crianças de 5 a 8 anos. Missão 1: Explorador das Casas e gibi grátis.">
+<meta property="og:title" content="Archie, o Explorador">
+<meta property="og:description" content="Aventuras para crianças de 5 a 8 anos. Gibi grátis e Missão 1: Explorador das Casas.">
+<meta property="og:image" content="img/ebook.jpg">
+<link rel="icon" href="img/coroa.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lúdica, calorosa, confiável para os pais; fala na voz do Archie.
+   IDEA: um mapa de aventura; cada link é uma parada na trilha pontilhada.
+   PICTURE: a arte do Archie saltando do livro, grande, como primeira parada.
+   COLOUR and TYPE: céu azul da arte, azul macacão #0E4F73, laranja #F97316, verde #2E7D32; Baloo 2 + Nunito.
+   LAYOUT: coluna única de celular (até 480px), logo, trilha com paradas, rodapé. */
+:root{color-scheme:light dark;
+  --sky:light-dark(#BFE3F5,#10222E);--sky2:light-dark(#E6F4FB,#183447);
+  --card:light-dark(#FFFFFF,#1B3A4E);--ink:light-dark(#0E4F73,#EAF5FB);--soft:light-dark(#3E6378,#B9D3E1);
+  --orange:#F97316;--orangeTxt:light-dark(#B4501A,#FDA866);--green:#2E7D32;--trail:light-dark(#0E4F73,#8FC3DE);--cloud:light-dark(#fff,#24465C)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:linear-gradient(180deg,var(--sky) 0%,var(--sky2) 100%) fixed;color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.cloud{position:fixed;z-index:0;background:var(--cloud);border-radius:999px;opacity:.85;filter:blur(1px);pointer-events:none}
+.cloud::before,.cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
+.c1{width:150px;height:44px;top:9%;left:-40px}.c1::before{width:70px;height:70px;top:-34px;left:30px}.c1::after{width:52px;height:52px;top:-22px;left:82px}
+.c2{width:190px;height:54px;top:46%;right:-70px}.c2::before{width:90px;height:90px;top:-46px;left:36px}.c2::after{width:60px;height:60px;top:-28px;left:106px}
+.c3{width:130px;height:40px;bottom:6%;left:-30px}.c3::before{width:60px;height:60px;top:-30px;left:26px}.c3::after{width:44px;height:44px;top:-18px;left:72px}
+main{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:28px 18px 40px}
+header{text-align:center}
+.logo{width:min(300px,78%);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 3px 0 rgba(14,79,115,.12))}
+:root[data-theme=dark] .logo{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 10px rgba(255,255,255,.35))}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .logo{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 10px rgba(255,255,255,.35))}}
+.hi{font:800 22px/1.15 "Baloo 2",sans-serif;margin:14px 0 4px;text-wrap:balance}
+.sub{margin:0;color:var(--soft);font-weight:700}
+.trail{list-style:none;margin:28px 0 0;padding:0;position:relative}
+.trail::before{content:"";position:absolute;left:21px;top:20px;bottom:30px;border-left:3px dashed var(--trail);opacity:.45}
+.stop{position:relative;padding-left:56px;margin-bottom:20px}
+.pin{position:absolute;left:0;top:6px;width:45px;height:45px;border-radius:50%;background:var(--card);display:grid;place-items:center;box-shadow:0 3px 0 rgba(14,79,115,.18)}
+.pin img{width:28px;height:auto}
+.pin svg{width:24px;height:24px}
+.card{display:block;background:var(--card);border-radius:22px;color:inherit;text-decoration:none;box-shadow:0 5px 0 rgba(14,79,115,.14),0 12px 24px rgba(14,79,115,.08);overflow:hidden;transition:transform .18s ease}
+a.card:hover{transform:translateY(-3px)}
+a.card:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.card .art{width:100%;height:auto;display:block;aspect-ratio:1200/1000;object-fit:cover}
+.body{padding:16px 18px 18px}
+.tag{display:inline-block;font:800 13px/1 Nunito,sans-serif;padding:6px 10px;border-radius:999px;background:#FDE6D3;color:#8A3A0F;margin-bottom:8px}
+.tag.free{background:#DCEFD9;color:#1F5A22}
+h2{font:800 22px/1.1 "Baloo 2",sans-serif;margin:0 0 4px;text-wrap:balance}
+.card p{margin:0;color:var(--soft)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;margin-top:14px;border-radius:999px;background:var(--orange);color:#fff;font:800 17px/1 Nunito,sans-serif;box-shadow:0 4px 0 #B4501A}
+.btn.blue{background:#0E4F73;box-shadow:0 4px 0 #082F45}
+.btn{white-space:nowrap;text-align:center}.btn.off{background:transparent;color:var(--orangeTxt);box-shadow:none;border:2px dashed currentColor}
+.count{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.count div{background:var(--sky2);border-radius:12px;padding:6px 0;width:62px;text-align:center}
+.count b{display:block;font:800 22px/1.1 "Baloo 2",sans-serif}
+.count span{font-size:13px;color:var(--soft)}
+.row{display:flex;align-items:center;gap:14px;padding:14px 16px}
+.row img{width:74px;height:auto;border-radius:8px;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.row h2{font-size:20px}
+.mini{display:flex;align-items:center;gap:12px;padding:14px 16px;font-weight:800}
+.mini small{display:block;font-weight:700;color:var(--soft)}
+.mini .go{margin-left:auto;font-size:22px;color:var(--orange)}
+.soon{opacity:.7;box-shadow:none;border:2px dashed rgba(14,79,115,.25);background:transparent}
+footer{text-align:center;margin-top:30px;color:var(--soft);font-size:14px}
+footer img{width:30px;display:block;margin:0 auto 6px}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+<main>
+  <header>
+    <img class="logo" src="img/logo.png" alt="Archie, o Explorador" width="502" height="257">
+    <p class="hi">Oi! Eu sou o Archie e exploro muitos mundos.</p>
+    <p class="sub">Aventuras para crianças de 5 a 8 anos</p>
+  </header>
+
+  <ol class="trail">
+    <li class="stop">
+      <span class="pin"><img src="img/coroa.png" alt=""></span>
+      <a class="card" id="ebook" href="#">
+        <img class="art" src="img/ebook.jpg" alt="Archie saltando de um livro aberto cheio de casinhas: Missão 1, Explorador das Casas" width="900" height="750">
+        <div class="body">
+          <span class="tag">R$ 8,88 · com gibi de bônus</span>
+          <h2>Missão 1: Explorador das Casas</h2>
+          <p>Atividades para observar, desenhar e montar casinhas. Para imprimir e brincar junto.</p>
+          <div id="ebookCta"></div>
+        </div>
+      </a>
+    </li>
+
+    <li class="stop">
+      <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="14" r="3.5"/><circle cx="17.5" cy="14" r="3.5"/><path d="M10 14h4M3 14l1.5-6M21 14l-1.5-6"/></svg></span>
+      <a class="card" id="gibi" href="#">
+        <div class="row">
+          <img src="img/gibi.jpg" alt="Capa do gibi O Caso dos Óculos Perdidos" width="420" height="594">
+          <div>
+            <span class="tag free">Grátis</span>
+            <h2>Gibi: O Caso dos Óculos Perdidos</h2>
+            <p>A primeira aventura do Archie, para ler juntinho.</p>
+          </div>
+        </div>
+      </a>
+    </li>
+
+    <li class="stop">
+      <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="#F97316" stroke="none"/></svg></span>
+      <a class="card" href="https://www.instagram.com/archieoexplorador/">
+        <div class="mini"><span>Siga a aventura no Instagram<small>@archieoexplorador</small></span><span class="go" aria-hidden="true">›</span></div>
+      </a>
+    </li>
+
+    <li class="stop">
+      <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="#0E4F73" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+      <div class="card soon">
+        <div class="mini"><span>Próximos mundos<small>Novas missões e o canal no YouTube, em breve</small></span></div>
+      </div>
+    </li>
+  </ol>
+
+  <footer>
+    <img src="img/coroa.png" alt="">
+    Feito com carinho para pequenos exploradores e suas famílias.
+  </footer>
+</main>
+<script>
+{
+  // ===== Links: troque aqui quando tiver os endereços =====
+  const LINKS = {
+    ebook: "",   // checkout da Cakto (Missão 1)
+    gibi:  ""    // link do gibi grátis (Google Drive)
+  };
+  // Abertura das vendas: 12/12/2026 às 12:12, horário de Brasília
+  const ABRE = new Date("2026-12-12T12:12:00-03:00");
+
+  const eb = document.getElementById("ebook"), gb = document.getElementById("gibi"), cta = document.getElementById("ebookCta");
+  if (LINKS.gibi) { gb.href = LINKS.gibi; gb.target = "_blank"; gb.rel = "noopener"; }
+  else { gb.removeAttribute("href"); }
+
+  const two = n => String(n).padStart(2, "0");
+  function tick() {
+    const left = ABRE - new Date();
+    if (left <= 0) {
+      cta.innerHTML = '<span class="btn">Quero a Missão 1 · R$ 8,88</span>';
+      if (LINKS.ebook) { eb.href = LINKS.ebook; eb.target = "_blank"; eb.rel = "noopener"; } else eb.removeAttribute("href");
+      return;
+    }
+    eb.removeAttribute("href");
+    const d = Math.floor(left / 864e5), h = Math.floor(left / 36e5) % 24, m = Math.floor(left / 6e4) % 60, s = Math.floor(left / 1e3) % 60;
+    cta.innerHTML = '<span class="btn off">Chega dia 12/12 às 12:12</span>' +
+      '<div class="count" aria-label="Tempo até o lançamento">' +
+      [[d,"dias"],[h,"horas"],[m,"min"],[s,"seg"]].map(([v,l]) => '<div><b>' + two(v) + '</b><span>' + l + '</span></div>').join("") + '</div>';
+    setTimeout(tick, 1000);
+  }
+  tick();
+}
+</script>
+</body>
+</html>
